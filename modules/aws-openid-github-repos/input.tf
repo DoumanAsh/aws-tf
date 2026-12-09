@@ -18,3 +18,21 @@ variable "aws_iam_role_name" {
   description = "Role name to be created to assume federate access with github"
   type        = string
 }
+
+variable "ref_overrides" {
+  type        = map(list(string))
+  description = "Map of ref overrides for specific repositories. If provided, will use only specified overrides to permit access to the role"
+  default     = {}
+}
+
+variable "allowed_ref_branches" {
+  type        = string
+  description = "Specifies pattern for allowed branches. I.e. your workflow triggered by merge into matching branch. Example: release/*"
+  default     = null
+}
+
+variable "allowed_ref_tags" {
+  type        = string
+  description = "Specifies pattern for allowed tags. I.e. your workflow triggered by creating tag. Example: 1.*.*"
+  default     = null
+}

@@ -20,3 +20,6 @@ To verify that you should always check your claim prefix in your repo via `Setti
 | Parameter              | Description |
 |------------------------|-------------|
 | `aws_iam_openid_connect_provider_arn`| ARN of existing `aws_iam_openid_connect_provider`. If not specified resource will be created by this module |
+| `ref_overrides`        | Map of ref overrides for specific repositories. If provided, will use only specified overrides to permit access to the role |
+| `allowed_ref_branches` | Specifies pattern for allowed branches. I.e. your workflow triggered by merge into matching branch. Example: `release/*` |
+| `allowed_ref_tags`     | Specifies pattern for allowed tags. I.e. your workflow triggered by creating tag. Example: 1.*.* |

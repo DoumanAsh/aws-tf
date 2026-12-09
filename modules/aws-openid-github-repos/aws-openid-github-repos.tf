@@ -27,8 +27,20 @@ data "aws_iam_policy_document" "github" {
     }
 
     condition {
-      test     = "StringLike"
-      values   = formatlist("repo:%s:*", var.repositories)
+      test = "StringLike"
+      values = flatten(
+        [
+          # unless repo override is specified with concrete ref, we shall generate at most two elements:
+          # 1. branch ref to allow access on push/merge into branch
+          # 2. tag ref to allow access on tag creation
+          # If we do not want to limit, then we set both branches and tags to null to allow all refs
+          for repo in var.repositories : formatlist("repo:%s:%s", repo, flatten(lookup(var.ref_overrides, repo, concat(
+            var.allowed_ref_branches == null ? [] : [format("ref:refs/heads/%s", var.allowed_ref_branches)],
+            var.allowed_ref_tags == null ? [] : [format("ref:refs/tags/%s", var.allowed_ref_tags)],
+            var.allowed_ref_tags == null && var.allowed_ref_branches == null ? ["*"] : []
+          ))))
+        ],
+      )
       variable = "token.actions.githubusercontent.com:sub"
     }
   }
